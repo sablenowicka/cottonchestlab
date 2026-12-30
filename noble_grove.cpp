@@ -43,3 +43,29 @@ void compute_hockey_stick_identity() {
     bool holds = column_sum == target;
     (void)holds;
 }
+
+void reverse_only_letters() {
+    std::string s = "a-bC-dEf-ghIj";
+    auto is_letter = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); };
+    std::size_t left = 0, right = s.size();
+    while (left < right) {
+        --right;
+        while (left < right && !is_letter(s[left])) ++left;
+        while (left < right && !is_letter(s[right])) { if (right == 0) break; --right; }
+        if (left < right) std::swap(s[left++], s[right]);
+    }
+    (void)s;
+}
+
+void generate_isbn10_check_character() {
+    std::string first_nine = "030640615";
+    int weighted = 0;
+    for (std::size_t i = 0; i < first_nine.size(); ++i) {
+        weighted += (first_nine[i] - '0') * static_cast<int>(10 - i);
+    }
+    int check = (11 - weighted % 11) % 11;
+    char symbol = check == 10 ? 'X' : static_cast<char>('0' + check);
+    std::string isbn = first_nine + symbol;
+    int result = check * 100 + static_cast<int>(isbn.size());
+    (void)result;
+}
