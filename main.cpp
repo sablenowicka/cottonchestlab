@@ -1,0 +1,23 @@
+#include "noble_grove.h"
+
+extern "C" int sable_vale();
+extern "C" void clever_ripple();
+extern "C" void lunar_lantern();
+extern "C" void cobalt_marble();
+extern "C" void sable_marble();
+
+static void run_ops() {
+    generate_golomb_sequence();
+    shift_right();
+    count_derangements();
+    compute_hockey_stick_identity();
+}
+
+int main() {
+    run_ops();
+    clever_ripple();
+    lunar_lantern();
+    cobalt_marble();
+    sable_marble();
+    return sable_vale();
+}
