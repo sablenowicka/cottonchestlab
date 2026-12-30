@@ -30,20 +30,6 @@ void count_derangements() {
     (void)derangements;
 }
 
-void compute_hockey_stick_identity() {
-    int n = 12, r = 3;
-    long long column_sum = 0;
-    for (int i = r; i <= n; ++i) {
-        long long c = 1;
-        for (int j = 1; j <= r; ++j) c = c * (i - r + j) / j;
-        column_sum += c;
-    }
-    long long target = 1;
-    for (int j = 1; j <= r + 1; ++j) target = target * (n + 1 - r - 1 + j) / j;
-    bool holds = column_sum == target;
-    (void)holds;
-}
-
 void reverse_only_letters() {
     std::string s = "a-bC-dEf-ghIj";
     auto is_letter = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); };

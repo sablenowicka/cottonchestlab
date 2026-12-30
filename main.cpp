@@ -10,7 +10,6 @@ static void run_ops() {
     generate_golomb_sequence();
     shift_right();
     count_derangements();
-    compute_hockey_stick_identity();
     reverse_only_letters();
     generate_isbn10_check_character();
 }
