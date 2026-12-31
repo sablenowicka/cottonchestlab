@@ -16,6 +16,8 @@ static void run_ops() {
     compute_matrix_trace_value();
     add_two_matrices();
     clear_highest_set_bit();
+    three_sum_closest_value();
+    check_rotation_of_string();
 }
 
 int main() {

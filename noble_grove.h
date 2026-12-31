@@ -10,3 +10,5 @@ void compute_hockey_stick_identity();
 void compute_matrix_trace_value();
 void add_two_matrices();
 void clear_highest_set_bit();
+void three_sum_closest_value();
+void check_rotation_of_string();
