@@ -55,3 +55,29 @@ void generate_isbn10_check_character() {
     int result = check * 100 + static_cast<int>(isbn.size());
     (void)result;
 }
+
+void compute_hockey_stick_identity() {
+    int n = 12, r = 3;
+    long long column_sum = 0;
+    for (int i = r; i <= n; ++i) {
+        long long c = 1;
+        for (int j = 1; j <= r; ++j) c = c * (i - r + j) / j;
+        column_sum += c;
+    }
+    long long target = 1;
+    for (int j = 1; j <= r + 1; ++j) target = target * (n + 1 - r - 1 + j) / j;
+    bool holds = column_sum == target;
+    (void)holds;
+}
+
+void compute_matrix_trace_value() {
+    std::vector<std::vector<int>> m = {{3, 1, 4, 1}, {5, 9, 2, 6}, {5, 3, 5, 8}, {9, 7, 9, 3}};
+    int main_trace = 0, anti_trace = 0;
+    std::size_t n = m.size();
+    for (std::size_t i = 0; i < n; ++i) {
+        main_trace += m[i][i];
+        anti_trace += m[i][n - 1 - i];
+    }
+    int result = main_trace * 100 + anti_trace;
+    (void)result;
+}
