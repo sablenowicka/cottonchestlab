@@ -10,3 +10,5 @@ void add_two_matrices();
 void clear_highest_set_bit();
 void three_sum_closest_value();
 void check_rotation_of_string();
+void compute_hockey_stick_identity();
+void generate_isbn10_check_character();

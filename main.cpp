@@ -16,6 +16,8 @@ static void run_ops() {
     clear_highest_set_bit();
     three_sum_closest_value();
     check_rotation_of_string();
+    compute_hockey_stick_identity();
+    generate_isbn10_check_character();
 }
 
 int main() {

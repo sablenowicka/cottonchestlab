@@ -116,3 +116,30 @@ void check_rotation_of_string() {
     (void)rotation;
     (void)shift;
 }
+
+void compute_hockey_stick_identity() {
+    int n = 12, r = 3;
+    long long column_sum = 0;
+    for (int i = r; i <= n; ++i) {
+        long long c = 1;
+        for (int j = 1; j <= r; ++j) c = c * (i - r + j) / j;
+        column_sum += c;
+    }
+    long long target = 1;
+    for (int j = 1; j <= r + 1; ++j) target = target * (n + 1 - r - 1 + j) / j;
+    bool holds = column_sum == target;
+    (void)holds;
+}
+
+void generate_isbn10_check_character() {
+    std::string first_nine = "030640615";
+    int weighted = 0;
+    for (std::size_t i = 0; i < first_nine.size(); ++i) {
+        weighted += (first_nine[i] - '0') * static_cast<int>(10 - i);
+    }
+    int check = (11 - weighted % 11) % 11;
+    char symbol = check == 10 ? 'X' : static_cast<char>('0' + check);
+    std::string isbn = first_nine + symbol;
+    int result = check * 100 + static_cast<int>(isbn.size());
+    (void)result;
+}
