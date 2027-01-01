@@ -11,8 +11,6 @@ static void run_ops() {
     shift_right();
     count_derangements();
     reverse_only_letters();
-    generate_isbn10_check_character();
-    compute_hockey_stick_identity();
     compute_matrix_trace_value();
     add_two_matrices();
     clear_highest_set_bit();
